@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{layout/main-layout}">
+<head><title>Chi tiết Khóa học</title></head>
+<body>
+<div layout:fragment="content">
+    <div style="background: white; padding: 20px; border-radius: 5px; max-width: 600px;">
+        <h2>
+            <span th:text="${course.name}"></span>
+            <span th:if="${course.isFull}" style="background: red; color: white; font-size: 14px; padding: 3px 8px; border-radius: 3px;">HẾT CHỖ</span>
+        </h2>
+
+        <p><strong>Mã khóa:</strong> <span th:text="${course.id}"></span></p> <p><strong>Lộ trình học:</strong> <span th:text="${course.description}"></span></p>
+        <p><strong>Giảng viên:</strong> <span th:text="${course.instructor}"></span></p>
+        <p><strong>Thời lượng:</strong> <span th:text="${course.duration}"></span></p>
+        <hr>
+        <a th:href="@{/course/list}" class="btn btn-gray">Quay lại danh sách</a>
+    </div>
+</div>
+</body>
+</html>
